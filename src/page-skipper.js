@@ -35,13 +35,6 @@
     '.ytp-ad-skip-button-slot button'
   ];
 
-  const AD_SIGNAL_SELECTORS = [
-    '.ytp-ad-visit-advertiser-button',
-    '.ytp-visit-advertiser-link',
-    '.ytp-ad-badge',
-    '.ytp-ad-text',
-    '.ytp-ad-duration-remaining'
-  ];
 
   let enabled = true;
   let masterEnabled = true;
@@ -83,22 +76,36 @@
     };
   }
 
-  function patchAddEventListenerOnce() {
-    const original = HTMLElement.prototype.addEventListener;
-    if (original.__ytDhikrPatched) return;
+  function patchEventListenersOnce() {
+    const originalAdd = HTMLElement.prototype.addEventListener;
+    const originalRemove = HTMLElement.prototype.removeEventListener;
+    if (originalAdd.__ytDhikrPatched) return;
+
+    const wrappedListeners = new WeakMap();
 
     function patchedAddEventListener(type, listener, options) {
       if (type === 'click' && typeof listener === 'function' && isSkipButtonElement(this)) {
-        return original.call(this, type, wrapYouTubeClickListener(listener), options);
+        let wrapped = wrappedListeners.get(listener);
+        if (!wrapped) {
+          wrapped = wrapYouTubeClickListener(listener);
+          wrappedListeners.set(listener, wrapped);
+        }
+        return originalAdd.call(this, type, wrapped, options);
       }
-      return original.call(this, type, listener, options);
+      return originalAdd.call(this, type, listener, options);
+    }
+
+    function patchedRemoveEventListener(type, listener, options) {
+      const wrapped = typeof listener === 'function' ? wrappedListeners.get(listener) : null;
+      return originalRemove.call(this, type, wrapped || listener, options);
     }
 
     patchedAddEventListener.__ytDhikrPatched = true;
     HTMLElement.prototype.addEventListener = patchedAddEventListener;
+    HTMLElement.prototype.removeEventListener = patchedRemoveEventListener;
   }
 
-  patchAddEventListenerOnce();
+  patchEventListenersOnce();
 
   function getPlayer() {
     return document.getElementById('movie_player') || document.querySelector('.html5-video-player');
@@ -137,18 +144,17 @@
     ));
   }
 
-  function dispatchLegacyClick(element) {
+  function clickElement(element) {
+    if (!element) return;
+
+    if (typeof element.click === 'function') {
+      element.click();
+      return;
+    }
+
     const event = document.createEvent('Events');
     event.initEvent('click', true, false);
     element.dispatchEvent(event);
-  }
-
-  function clickElement(element) {
-    if (!element) return;
-    dispatchLegacyClick(element);
-    if (typeof element.click === 'function') {
-      element.click();
-    }
   }
 
   function clickSkipButtons(buttons) {

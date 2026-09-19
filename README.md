@@ -1,51 +1,119 @@
-# YouTube Dhikr Adblock
+# DhikrTube
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+DhikrTube is one cross-browser WebExtension codebase for YouTube.
+The Chromium and Firefox builds share the same source files; only their manifests differ.
 
----
+## Repository structure
 
-## 🇬🇧 English
+```text
+DhikrTube/
+├── src/                     # Shared extension code
+│   ├── content.js
+│   ├── page-skipper.js
+│   ├── popup.html
+│   ├── popup.css
+│   ├── popup.js
+│   ├── logo.svg
+│   └── icons/
+├── manifests/
+│   ├── chromium.json        # Chrome, Brave, Edge, Opera, Vivaldi
+│   └── firefox.json         # Firefox 128+
+├── scripts/
+│   ├── build.sh
+│   └── generate-icons.sh
+├── docs/
+│   └── FIREFOX.md
+├── .gitignore
+└── README.md
+```
 
-A Chrome/Edge extension that mutes, skips, and covers YouTube ads with an Islamic Dhikr overlay.
+## Development
 
-### Features
+Edit files only inside `src/` for normal feature and bug-fix work.
+Do not keep separate copies of `content.js`, `popup.js`, etc. for each browser.
 
-- **Master Toggle** — enable/disable the entire extension from the popup; all content hides when disabled.
-- **Mute Ads** — automatically mutes ad audio when an ad starts.
-- **Auto-Skip** — clicks the skip button the moment it appears.
-- **Hide Ads Overlay** — covers the video player with a transparent background displaying a random Dhikr during ads.
-- **Hide All Ads** — removes ad elements from the sidebar, homepage, search results, and everywhere else on YouTube (without hiding suggested videos).
-- **Customizable Dhikr List** — add, edit, or delete Dhikr phrases displayed on the overlay.
-- **Multi-language Support** — Arabic, English, French, Spanish, Turkish, Indonesian.
-- **Dark / Light Theme** — toggle between themes from the popup.
+Only edit a file in `manifests/` when the browser configuration itself needs to change.
 
-### Installation
+## Build both browsers
 
-1. Open `chrome://extensions` in Chrome (or `edge://extensions` in Edge).
-2. Enable **Developer mode** (toggle in the top-right corner).
-3. Click **Load unpacked** and select the extension folder.
-4. Pin the extension to the toolbar for easy access.
+From the repository root:
 
----
+```bash
+./scripts/build.sh
+```
 
-## 🇸🇦 العربية
+This creates:
 
-إضافة لمتصفح كروم / إيدج تقوم بكتم وتخطي وتغطية إعلانات يوتيوب بعرض أذكار إسلامية.
+```text
+dist/
+├── chromium/
+├── firefox/
+├── DhikrTube-Chromium-1.1.0.zip
+└── DhikrTube-Firefox-1.1.0.zip
+```
 
-### المميزات
+You can also build one browser:
 
-- **تشغيل / إيقاف الإضافة** — فعّل أو عطّل الإضافة بالكامل من النافذة المنبثقة؛ كل المحتوى يختفي عند التعطيل.
-- **كتم الإعلانات** — يكتم صوت الإعلان تلقائيًا عند بدايته.
-- **التخطي التلقائي** — يضغط على زر التخطي فور ظهوره.
-- **تغطية الإعلانات** — يغطي شاشة الفيديو بخلفية شفافة تعرض ذكرًا عشوائيًا أثناء الإعلان.
-- **إخفاء كل الإعلانات** — يزيل الإعلانات من الشريط الجانبي والصفحة الرئيسية ونتائج البحث وكل مكان (دون إخفاء الفيديوهات المقترحة).
-- **قائمة أذكار مخصصة** — أضف أو عدّل أو احذف الأذكار التي تظهر على الشاشة.
-- **دعم لغات متعددة** — العربية، الإنجليزية، الفرنسية، الإسبانية، التركية، الإندونيسية.
-- **الوضع الداكن / الفاتح** — بدّل بين المظهرين من النافذة المنبثقة.
+```bash
+./scripts/build.sh chromium
+./scripts/build.sh firefox
+```
 
-### التثبيت
+`dist/` is generated and is ignored by Git.
 
-1. افتح `chrome://extensions` في كروم (أو `edge://extensions` في إيدج).
-2. فعّل **وضع المطور** (الزر في أعلى اليمين).
-3. انقر على **تحميل الإضافة** واختر مجلد الإضافة.
-4. ثبّت الإضافة في شريط الأدوات لسهولة الوصول.
+## Change the logo
+
+Replace:
+
+```text
+src/logo.svg
+```
+
+Then regenerate the PNG browser icons:
+
+```bash
+./scripts/generate-icons.sh
+```
+
+On Arch Linux, install ImageMagick if needed:
+
+```bash
+sudo pacman -S imagemagick
+```
+
+Then rebuild the browser packages.
+
+## Test Chromium
+
+1. Run `./scripts/build.sh chromium`.
+2. Open `chrome://extensions` (or the equivalent page in Brave/Edge).
+3. Enable Developer mode.
+4. Choose **Load unpacked**.
+5. Select `dist/chromium`.
+6. Refresh YouTube.
+
+## Test Firefox
+
+1. Run `./scripts/build.sh firefox`.
+2. Open `about:debugging#/runtime/this-firefox`.
+3. Click **Load Temporary Add-on**.
+4. Select `dist/firefox/manifest.json`.
+5. Refresh YouTube.
+
+Firefox requires version 128 or newer for the current Auto-Skip implementation.
+See `docs/FIREFOX.md` for Firefox-specific notes.
+
+## Publishing
+
+Use these generated ZIP files:
+
+- Chromium stores: `dist/DhikrTube-Chromium-1.1.0.zip`
+- Firefox Add-ons: `dist/DhikrTube-Firefox-1.1.0.zip`
+
+When the extension version changes, update the version in **both** manifest files before building.
+
+## Permissions and privacy
+
+DhikrTube uses only `storage` and runs its content scripts on YouTube pages.
+Settings and custom Dhikr stay in the browser's local extension storage.
+The extension does not collect or transmit user data.

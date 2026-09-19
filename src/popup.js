@@ -27,64 +27,64 @@
 
   const I18N = {
     en: {
-      dir: 'ltr', language: 'Language', title: 'Dhikr Ad Muter', subtitle: 'Mute, skip, and cover YouTube ads with Dhikr.',
+      dir: 'ltr', language: 'Language', title: 'DhikrTube', subtitle: 'Mute, skip, and cover YouTube ads with Dhikr.',
       muteTitle: 'Mute Ads', muteDesc: 'Silence ad video immediately.', skipTitle: 'Auto-Skip', skipDesc: 'Click skip buttons automatically.',
       hideTitle: 'Hide Ads Overlay', hideDesc: 'Show black screen with Dhikr during ads.',
       hideSidebarTitle: 'Hide All Ads', hideSidebarDesc: 'Remove ads from sidebar, homepage, and everywhere else.',
       dhikrListTitle: 'Dhikr List', add: 'Add',
       input: 'Add custom Dhikr', overlayDhikr: 'Overlay Dhikr', empty: 'No Dhikr selected. Ads will show a plain black overlay.',
       edit: 'Edit', del: 'Delete', saved: 'Saved', added: 'Added', deleted: 'Deleted', updated: 'Updated', enter: 'Enter Dhikr first', exists: 'Already added', editPrompt: 'Change Dhikr text:', dark: 'Dark mode', light: 'Light mode',
-      enable: 'Enable Extension', disable: 'Disable', enabled: 'Enabled', disabled: 'Disabled'
+      enable: 'Enable Extension', disable: 'Disable', enabled: 'Enabled', disabled: 'Disabled', saveError: 'Unable to save settings'
     },
     ar: {
-      dir: 'rtl', language: 'اللغة', title: 'كتم الإعلانات والذكر', subtitle: 'اكتم وتخطَّ وغطِّ إعلانات يوتيوب بالذكر.',
+      dir: 'rtl', language: 'اللغة', title: 'DhikrTube', subtitle: 'اكتم وتخطَّ وغطِّ إعلانات يوتيوب بالذكر.',
       muteTitle: 'كتم الإعلانات', muteDesc: 'كتم صوت الإعلان فورًا.', skipTitle: 'التخطي التلقائي', skipDesc: 'النقر على زر التخطي تلقائيًا.',
       hideTitle: 'تغطية الإعلانات', hideDesc: 'عرض شاشة سوداء مع الذكر أثناء الإعلان.',
       hideSidebarTitle: 'إخفاء كل الإعلانات', hideSidebarDesc: 'إزالة الإعلانات من الشريط الجانبي والصفحة الرئيسية وكل مكان.',
       dhikrListTitle: 'قائمة الأذكار', add: 'إضافة',
       input: 'أضف ذكرًا مخصصًا', overlayDhikr: 'أذكار الشاشة', empty: 'لا توجد أذكار. ستظهر شاشة سوداء فقط أثناء الإعلان.',
       edit: 'تعديل', del: 'حذف', saved: 'تم الحفظ', added: 'تمت الإضافة', deleted: 'تم الحذف', updated: 'تم التحديث', enter: 'أدخل ذكرًا أولًا', exists: 'موجود بالفعل', editPrompt: 'عدّل نص الذكر:', dark: 'الوضع الداكن', light: 'الوضع الفاتح',
-      enable: 'تفعيل الإضافة', disable: 'تعطيل', enabled: 'مفعل', disabled: 'معطل'
+      enable: 'تفعيل الإضافة', disable: 'تعطيل', enabled: 'مفعل', disabled: 'معطل', saveError: 'تعذر حفظ الإعدادات'
     },
     fr: {
-      dir: 'ltr', language: 'Langue', title: 'Muet pub & Dhikr', subtitle: 'Coupez, sautez et couvrez les pubs YouTube avec du Dhikr.',
+      dir: 'ltr', language: 'Langue', title: 'DhikrTube', subtitle: 'Coupez, sautez et couvrez les pubs YouTube avec du Dhikr.',
       muteTitle: 'Couper les pubs', muteDesc: 'Couper le son de la pub immédiatement.', skipTitle: 'Saut automatique', skipDesc: 'Cliquer automatiquement sur le bouton passer.',
       hideTitle: 'Masquer les pubs', hideDesc: 'Afficher un écran noir avec Dhikr pendant les pubs.',
       hideSidebarTitle: 'Masquer toutes les pubs', hideSidebarDesc: 'Supprimer les pubs de la barre latérale, de l\'accueil et partout ailleurs.',
       dhikrListTitle: 'Liste de Dhikr', add: 'Ajouter',
       input: 'Ajouter un Dhikr personnalisé', overlayDhikr: 'Dhikr affiché', empty: 'Aucun Dhikr sélectionné. Les pubs auront un écran noir simple.',
       edit: 'Modifier', del: 'Supprimer', saved: 'Enregistré', added: 'Ajouté', deleted: 'Supprimé', updated: 'Mis à jour', enter: 'Entrez un Dhikr', exists: 'Déjà ajouté', editPrompt: 'Modifier le Dhikr :', dark: 'Mode sombre', light: 'Mode clair',
-      enable: 'Activer l\'extension', disable: 'Désactiver', enabled: 'Activé', disabled: 'Désactivé'
+      enable: 'Activer l\'extension', disable: 'Désactiver', enabled: 'Activé', disabled: 'Désactivé', saveError: 'Impossible d’enregistrer les paramètres'
     },
     es: {
-      dir: 'ltr', language: 'Idioma', title: 'Silenciar anuncios y Dhikr', subtitle: 'Silencia, salta y cubre anuncios de YouTube con Dhikr.',
+      dir: 'ltr', language: 'Idioma', title: 'DhikrTube', subtitle: 'Silencia, salta y cubre anuncios de YouTube con Dhikr.',
       muteTitle: 'Silenciar anuncios', muteDesc: 'Silencia el anuncio inmediatamente.', skipTitle: 'Auto-saltar', skipDesc: 'Pulsa automáticamente el botón de saltar.',
       hideTitle: 'Ocultar anuncios', hideDesc: 'Muestra una pantalla negra con Dhikr durante anuncios.',
       hideSidebarTitle: 'Ocultar todos los anuncios', hideSidebarDesc: 'Eliminar anuncios de la barra lateral, inicio y en todas partes.',
       dhikrListTitle: 'Lista de Dhikr', add: 'Añadir',
       input: 'Añadir Dhikr personalizado', overlayDhikr: 'Dhikr en pantalla', empty: 'No hay Dhikr seleccionado. Los anuncios mostrarán una pantalla negra.',
       edit: 'Editar', del: 'Eliminar', saved: 'Guardado', added: 'Añadido', deleted: 'Eliminado', updated: 'Actualizado', enter: 'Introduce un Dhikr', exists: 'Ya existe', editPrompt: 'Cambiar texto del Dhikr:', dark: 'Modo oscuro', light: 'Modo claro',
-      enable: 'Activar extensión', disable: 'Desactivar', enabled: 'Activado', disabled: 'Desactivado'
+      enable: 'Activar extensión', disable: 'Desactivar', enabled: 'Activado', disabled: 'Desactivado', saveError: 'No se pudieron guardar los ajustes'
     },
     tr: {
-      dir: 'ltr', language: 'Dil', title: 'Reklam Susturucu & Zikir', subtitle: 'YouTube reklamlarını sustur, atla ve zikirle kapat.',
+      dir: 'ltr', language: 'Dil', title: 'DhikrTube', subtitle: 'YouTube reklamlarını sustur, atla ve zikirle kapat.',
       muteTitle: 'Reklamları Sustur', muteDesc: 'Reklam sesini hemen kapat.', skipTitle: 'Otomatik Geç', skipDesc: 'Geç düğmesine otomatik tıkla.',
       hideTitle: 'Reklamı Gizle', hideDesc: 'Reklamda zikirli siyah ekran göster.',
       hideSidebarTitle: 'Tüm Reklamları Gizle', hideSidebarDesc: 'Reklamları kenar çubuğundan, ana sayfadan ve her yerden kaldır.',
       dhikrListTitle: 'Zikir Listesi', add: 'Ekle',
       input: 'Özel zikir ekle', overlayDhikr: 'Ekran Zikri', empty: 'Zikir yok. Reklamlarda düz siyah ekran gösterilir.',
       edit: 'Düzenle', del: 'Sil', saved: 'Kaydedildi', added: 'Eklendi', deleted: 'Silindi', updated: 'Güncellendi', enter: 'Önce zikir girin', exists: 'Zaten eklendi', editPrompt: 'Zikir metnini değiştir:', dark: 'Koyu mod', light: 'Açık mod',
-      enable: 'Uzantıyı Etkinleştir', disable: 'Devre Dışı Bırak', enabled: 'Etkin', disabled: 'Devre Dışı'
+      enable: 'Uzantıyı Etkinleştir', disable: 'Devre Dışı Bırak', enabled: 'Etkin', disabled: 'Devre Dışı', saveError: 'Ayarlar kaydedilemedi'
     },
     id: {
-      dir: 'ltr', language: 'Bahasa', title: 'Peredam Iklan & Dzikir', subtitle: 'Bisukan, lewati, dan tutupi iklan YouTube dengan dzikir.',
+      dir: 'ltr', language: 'Bahasa', title: 'DhikrTube', subtitle: 'Bisukan, lewati, dan tutupi iklan YouTube dengan dzikir.',
       muteTitle: 'Bisukan Iklan', muteDesc: 'Matikan suara iklan seketika.', skipTitle: 'Lewati Otomatis', skipDesc: 'Klik tombol lewati secara otomatis.',
       hideTitle: 'Sembunyikan Iklan', hideDesc: 'Tampilkan layar hitam dengan dzikir saat iklan.',
       hideSidebarTitle: 'Sembunyikan Semua Iklan', hideSidebarDesc: 'Hapus iklan dari sidebar, beranda, dan di mana pun.',
       dhikrListTitle: 'Daftar Dzikir', add: 'Tambah',
       input: 'Tambah dzikir khusus', overlayDhikr: 'Dzikir Overlay', empty: 'Tidak ada dzikir. Iklan akan menampilkan layar hitam polos.',
       edit: 'Edit', del: 'Hapus', saved: 'Tersimpan', added: 'Ditambahkan', deleted: 'Dihapus', updated: 'Diperbarui', enter: 'Masukkan dzikir dulu', exists: 'Sudah ada', editPrompt: 'Ubah teks dzikir:', dark: 'Mode gelap', light: 'Mode terang',
-      enable: 'Aktifkan Ekstensi', disable: 'Nonaktifkan', enabled: 'Aktif', disabled: 'Nonaktif'
+      enable: 'Aktifkan Ekstensi', disable: 'Nonaktifkan', enabled: 'Aktif', disabled: 'Nonaktif', saveError: 'Pengaturan tidak dapat disimpan'
     }
   };
 
@@ -153,7 +153,7 @@
     if (partial.dhikrList) state.dhikrList = uniqueDhikr(partial.dhikrList);
     const payload = partial.dhikrList ? { ...partial, dhikrList: state.dhikrList } : partial;
     chrome.storage.local.set(payload, () => {
-      if (chrome.runtime.lastError) return showStatus('Unable to save settings');
+      if (chrome.runtime.lastError) return showStatus('saveError');
       render(); showStatus(message);
     });
   }
@@ -208,6 +208,9 @@
     document.body.classList.toggle('shrunk', !enabled);
     elements.powerToggle.classList.toggle('disabled', !enabled);
     elements.powerToggle.title = enabled ? t('disable') : t('enable');
+    elements.powerToggle.setAttribute('aria-label', enabled ? t('disable') : t('enable'));
+    elements.powerToggle.setAttribute('aria-pressed', String(enabled));
+    elements.themeToggle.setAttribute('aria-label', state.theme === 'dark' ? t('light') : t('dark'));
     elements.languageSelect.disabled = !enabled;
     elements.themeToggle.disabled = !enabled;
   }

@@ -27,10 +27,10 @@
   const AD_HIDE_STYLE_ID = 'yt-dhikr-ad-hide-style';
   let settings = { ...DEFAULT_SETTINGS };
   let playerObserver = null;
+  let observedPlayer = null;
   let periodicTimer = null;
   let adActive = false;
-  let lastVideo = null;
-  let previousVideoState = null;
+  let audioRestoreState = null;
   let currentDhikr = '';
   let initialized = false;
 
@@ -47,9 +47,6 @@
     return (player && player.querySelector('video')) || document.querySelector('video.html5-main-video') || document.querySelector('video');
   }
 
-  function safeText(element) {
-    return (element && (element.innerText || element.textContent || '')).trim();
-  }
 
   function elementHasVisibleBox(element) {
     if (!element || !(element instanceof Element)) return false;
@@ -89,28 +86,35 @@
   function rememberAndMute(video) {
     if (!video) return;
 
-    if (!previousVideoState) {
-      lastVideo = video;
-      previousVideoState = {
+    if (!audioRestoreState) {
+      audioRestoreState = {
         muted: video.muted,
-        volume: video.volume
+        video
       };
     }
 
-    // Only use the muted flag. Repeatedly forcing volume=0 can fight YouTube's
-    // own volume state and cause bad player behavior on some installs.
+    // Important: never change video.volume here or during restore.
+    // YouTube keeps its own volume value for the slider. Restoring an ad-time
+    // video.volume can leave the real playback quieter while the slider still
+    // shows the old value. Muting only through `muted` avoids that mismatch.
     video.muted = true;
   }
 
   function restoreAudio() {
-    const video = getVideo() || lastVideo;
-    if (!video || !previousVideoState) return;
+    if (!audioRestoreState) return;
 
-    video.muted = previousVideoState.muted;
-    if (typeof previousVideoState.volume === 'number') {
-      video.volume = previousVideoState.volume;
+    const originalMuted = audioRestoreState.muted;
+    const originalVideo = audioRestoreState.video;
+    const currentVideo = getVideo();
+
+    // YouTube can replace the <video> element while leaving/skipping an ad.
+    // Restore the mute flag on both the original and current element if needed.
+    const videos = new Set([originalVideo, currentVideo].filter(Boolean));
+    for (const video of videos) {
+      try { video.muted = originalMuted; } catch (_) {}
     }
-    previousVideoState = null;
+
+    audioRestoreState = null;
   }
 
   function isExactDefaultList(list, defaults) {
@@ -218,7 +222,12 @@
 
     const card = overlay.querySelector('.yt-dhikr-card');
     const textNode = overlay.querySelector('.yt-dhikr-text');
+    const subtitle = overlay.querySelector('.yt-dhikr-subtitle');
     const activeDhikr = getActiveDhikrList();
+
+    if (subtitle) {
+      subtitle.style.setProperty('display', settings.autoSkip ? 'block' : 'none', 'important');
+    }
 
     if (!activeDhikr.length) {
       // User intentionally unchecked/deleted every Dhikr: keep a plain solid
@@ -264,11 +273,15 @@
       if (adHideStyle) { adHideStyle.remove(); adHideStyle = null; }
       return;
     }
-    if (adHideStyle) return;
+    if (adHideStyle && adHideStyle.isConnected) return;
+
+    const styleHost = document.head || document.documentElement;
+    if (!styleHost) return;
+
     adHideStyle = document.createElement('style');
     adHideStyle.id = AD_HIDE_STYLE_ID;
     adHideStyle.textContent = AD_HIDE_CSS;
-    document.head.appendChild(adHideStyle);
+    styleHost.appendChild(adHideStyle);
   }
 
   function applyAdHiding() {
@@ -286,17 +299,20 @@
   let lastEnabledAttr = '';
 
   function notifyPageSkipper() {
+    const root = document.documentElement;
+    if (!root) return;
+
     const skipEnabled = Boolean(settings.enabled && settings.autoSkip);
     const masterEnabled = Boolean(settings.enabled);
     const skipStr = skipEnabled ? '1' : '0';
     const enabledStr = masterEnabled ? '1' : '0';
 
     if (skipStr !== lastSkipAttr) {
-      document.documentElement.setAttribute('data-yt-dhikr-autoskip', skipStr);
+      root.setAttribute('data-yt-dhikr-autoskip', skipStr);
       lastSkipAttr = skipStr;
     }
     if (enabledStr !== lastEnabledAttr) {
-      document.documentElement.setAttribute('data-yt-dhikr-enabled', enabledStr);
+      root.setAttribute('data-yt-dhikr-enabled', enabledStr);
       lastEnabledAttr = enabledStr;
     }
     window.dispatchEvent(new CustomEvent('ytDhikrAdblockSettings', {
@@ -364,20 +380,20 @@
 
   function attachPlayerObserver() {
     const player = getMoviePlayer();
-    if (!player || player.__ytDhikrObserved) return;
+    if (!player || player === observedPlayer) return;
 
     if (playerObserver) playerObserver.disconnect();
     playerObserver = new MutationObserver(() => handleAdState());
+    observedPlayer = player;
 
-    // Watch only the player. Do not observe the full YouTube document because it
-    // mutates constantly and can make the tab unstable on some machines.
+    // Watch only the active player. YouTube is a single-page app and can replace
+    // the player during navigation, so reconnect when the player object changes.
     playerObserver.observe(player, {
       childList: true,
       subtree: true,
       attributes: true,
       attributeFilter: ['class', 'aria-label', 'title']
     });
-    player.__ytDhikrObserved = true;
   }
 
   function startObserver() {
