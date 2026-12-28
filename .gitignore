@@ -1,6 +1,3 @@
-# Generated browser builds and release ZIPs
-dist/
-
 # Editor / OS files
 .DS_Store
 *.swp
