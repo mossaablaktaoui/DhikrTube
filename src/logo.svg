@@ -1,14 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="DhikrTube icon">
-  <defs>
-    <linearGradient id="bg" x1="18" y1="14" x2="110" y2="116" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#0f9d58"/>
-      <stop offset="1" stop-color="#0b5f3a"/>
-    </linearGradient>
-    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#063b24" flood-opacity="0.35"/>
-    </filter>
-  </defs>
-  <rect x="10" y="10" width="108" height="108" rx="34" fill="url(#bg)" filter="url(#shadow)"/>
-  <path d="M76.5 33.5C61.2 37.6 49.9 51.5 49.9 68c0 16.5 11.3 30.4 26.6 34.5C53.8 105.1 34 87.4 34 64s19.8-41.1 42.5-30.5Z" fill="#fff8dc"/>
-  <path d="M85.6 42.8 91.2 55l13.3 1.6-9.8 9.1 2.6 13.1-11.7-6.5-11.7 6.5 2.6-13.1-9.8-9.1L80 55l5.6-12.2Z" fill="#d4af37"/>
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_44_16)">
+<path d="M98 0H30C13.4315 0 0 13.4315 0 30V98C0 114.569 13.4315 128 30 128H98C114.569 128 128 114.569 128 98V30C128 13.4315 114.569 0 98 0Z" fill="url(#paint0_linear_44_16)"/>
+<path d="M75.25 25.3751C67.7867 23.0546 59.8114 22.9431 52.2862 25.0542C44.761 27.1652 38.0074 31.4086 32.8401 37.2724C27.6727 43.1362 24.3125 50.3699 23.1646 58.1009C22.0168 65.8318 23.1304 73.7298 26.3712 80.8419C29.6119 87.9541 34.8413 93.9766 41.4285 98.183C48.0158 102.389 55.6794 104.6 63.4949 104.548C71.3105 104.496 78.944 102.184 85.4747 97.89C92.0054 93.5963 97.1542 87.5047 100.3 80.3501C96.6002 83.5631 92.2019 85.8687 87.4546 87.0836C82.7073 88.2984 77.7421 88.3889 72.9537 87.3479C68.1653 86.3069 63.6858 84.1631 59.8714 81.087C56.057 78.0109 53.0128 74.0873 50.981 69.6282C48.9491 65.1691 47.9856 60.2974 48.1671 55.4005C48.3485 50.5036 49.6699 45.7166 52.0262 41.4201C54.3825 37.1235 57.7086 33.436 61.7402 30.6506C65.7719 27.8652 70.3977 26.0588 75.25 25.3751Z" fill="white" stroke-width="3" stroke-linejoin="round" stroke="white"/>
+<path d="M76.75 44.75L96.25 56L76.75 67.25V44.75Z" fill="#FCD34D" stroke-width="7.5" stroke-linejoin="round" stroke="#FCD34D"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_44_16" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+<stop stop-color="#10B981"/>
+<stop offset="1" stop-color="#047857"/>
+</linearGradient>
+<clipPath id="clip0_44_16">
+<rect width="128" height="128" fill="white"/>
+</clipPath>
+</defs>
 </svg>
