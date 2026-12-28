@@ -101,6 +101,10 @@
   let state = { ...DEFAULT_SETTINGS };
   let statusTimer = null;
   const t = key => (I18N[state.language] || I18N.en)[key] || I18N.en[key] || key;
+  const ICONS = {
+    moon: '<svg class="toolbar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 15.4A8.5 8.5 0 0 1 8.6 3.5 8.5 8.5 0 1 0 20.5 15.4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    sun: '<svg class="toolbar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+  };
 
   function normalizeDhikr(value) { return String(value || '').replace(/\s+/g, ' ').trim(); }
   function uniqueDhikr(list) {
@@ -115,7 +119,7 @@
 
   function applyTheme() {
     document.body.classList.toggle('dark', state.theme === 'dark');
-    elements.themeToggle.textContent = state.theme === 'dark' ? '☀️' : '🌙';
+    elements.themeToggle.innerHTML = state.theme === 'dark' ? ICONS.sun : ICONS.moon;
     elements.themeToggle.title = state.theme === 'dark' ? t('light') : t('dark');
   }
 

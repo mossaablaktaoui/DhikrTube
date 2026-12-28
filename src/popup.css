@@ -168,6 +168,13 @@ body.dark .language-select-wrap select option {
   font-size: 18px;
 }
 
+.toolbar-icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  margin: auto;
+}
+
 .power-toggle {
   border-color: var(--primary) !important;
 }
