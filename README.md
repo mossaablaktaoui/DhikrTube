@@ -7,6 +7,7 @@ The Chromium and Firefox builds share the same source files; only their manifest
 
 ```text
 DhikrTube/
+├── manifest.json             # Direct-load Chromium manifest
 ├── src/                     # Shared extension code
 │   ├── content.js
 │   ├── page-skipper.js
@@ -33,6 +34,20 @@ Edit files only inside `src/` for normal feature and bug-fix work.
 Do not keep separate copies of `content.js`, `popup.js`, etc. for each browser.
 
 Only edit a file in `manifests/` when the browser configuration itself needs to change.
+
+## Quick install in Chromium browsers
+
+The repository root is directly loadable as an unpacked extension in Chrome,
+Brave, Edge, Opera, and Vivaldi:
+
+1. Clone or download this repository.
+2. Open the browser's extensions page (`chrome://extensions` in Chrome).
+3. Enable **Developer mode**.
+4. Click **Load unpacked**.
+5. Select the cloned `DhikrTube` folder itself.
+
+The root `manifest.json` points to the shared files in `src/`, so no build step
+is required for local Chromium testing.
 
 ## Build both browsers
 
