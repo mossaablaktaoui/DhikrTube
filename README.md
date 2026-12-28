@@ -29,6 +29,7 @@ DhikrTube/
 │   ├── popup.css
 │   ├── popup.js
 │   ├── logo.svg
+│   ├── fonts/                # Bundled Tajawal font files and license
 │   └── icons/
 ├── .gitignore
 └── README.md
@@ -41,6 +42,9 @@ Edit files inside `src/` for normal feature and bug-fix work. Update
 
 Replace `src/logo.svg` and regenerate the PNG files in `src/icons/` at the
 desired sizes before reloading the extension in the browser.
+
+The extension bundles the Tajawal font locally, so the popup and YouTube
+overlay use it without requiring an internet connection.
 
 ## Permissions and privacy
 

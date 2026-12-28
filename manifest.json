@@ -6,6 +6,17 @@
   "permissions": [
     "storage"
   ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "src/fonts/*.ttf"
+      ],
+      "matches": [
+        "https://youtube.com/*",
+        "https://*.youtube.com/*"
+      ]
+    }
+  ],
   "content_scripts": [
     {
       "matches": [

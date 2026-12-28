@@ -25,6 +25,10 @@
 
   const OVERLAY_ID = 'yt-dhikr-ad-overlay-extension';
   const AD_HIDE_STYLE_ID = 'yt-dhikr-ad-hide-style';
+  const TAJAWAL_REGULAR_URL = chrome.runtime.getURL('src/fonts/Tajawal-Regular.ttf');
+  const TAJAWAL_MEDIUM_URL = chrome.runtime.getURL('src/fonts/Tajawal-Medium.ttf');
+  const TAJAWAL_EXTRA_BOLD_URL = chrome.runtime.getURL('src/fonts/Tajawal-ExtraBold.ttf');
+  const TAJAWAL_BLACK_URL = chrome.runtime.getURL('src/fonts/Tajawal-Black.ttf');
   let settings = { ...DEFAULT_SETTINGS };
   let playerObserver = null;
   let observedPlayer = null;
@@ -155,6 +159,34 @@
 
       const style = document.createElement('style');
       style.textContent = `
+        @font-face {
+          font-family: "DhikrTube Tajawal";
+          src: url("${TAJAWAL_REGULAR_URL}") format("truetype");
+          font-style: normal;
+          font-weight: 400;
+          font-display: swap;
+        }
+        @font-face {
+          font-family: "DhikrTube Tajawal";
+          src: url("${TAJAWAL_MEDIUM_URL}") format("truetype");
+          font-style: normal;
+          font-weight: 500;
+          font-display: swap;
+        }
+        @font-face {
+          font-family: "DhikrTube Tajawal";
+          src: url("${TAJAWAL_EXTRA_BOLD_URL}") format("truetype");
+          font-style: normal;
+          font-weight: 800;
+          font-display: swap;
+        }
+        @font-face {
+          font-family: "DhikrTube Tajawal";
+          src: url("${TAJAWAL_BLACK_URL}") format("truetype");
+          font-style: normal;
+          font-weight: 900;
+          font-display: swap;
+        }
         #${OVERLAY_ID} {
           position: absolute !important;
           inset: 0 !important;
@@ -167,7 +199,7 @@
           justify-content: center !important;
           pointer-events: none !important;
           color: #fff !important;
-          font-family: "Segoe UI", Tahoma, Arial, sans-serif !important;
+          font-family: "DhikrTube Tajawal", "Segoe UI", Tahoma, Arial, sans-serif !important;
           text-align: center !important;
           direction: rtl !important;
         }
