@@ -212,11 +212,12 @@ h1 {
   font-size: 21px;
   line-height: 1.15;
   letter-spacing: -0.02em;
+  color: var(--logo-white);
 }
 
 .hero p {
   margin-top: 4px;
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.88);
   font-size: 13px;
 }
 
